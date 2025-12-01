@@ -2,17 +2,18 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    [SerializeField] private HealthDisplay[] _displays;
     [SerializeField] private int _maxHealth;
-    [SerializeField] private TextDisplay _text;
-    [SerializeField] private SliderDisplay _slider;
 
     private int _health;
 
     private void Awake()
     {
         _health = _maxHealth;
-        _slider.Init(_maxHealth);
-        Display();
+        foreach (var display in _displays)
+        {
+            display.Init(_health, _maxHealth);
+        }
     }
 
     public void TakeDamage(int damage)
@@ -43,7 +44,9 @@ public class Health : MonoBehaviour
 
     private void Display()
     {
-        _slider.Display(_health, _maxHealth);
-        _text.Display(_health, _maxHealth);
+        foreach (var display in _displays)
+        {
+            display.Display(_health, _maxHealth);
+        }
     }
 }

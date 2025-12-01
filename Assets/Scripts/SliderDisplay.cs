@@ -2,22 +2,23 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent (typeof(Slider))]
-public class SliderDisplay : MonoBehaviour
+public class SliderDisplay : HealthDisplay
 {
-    private Slider _slider;
+    protected Slider _slider;
 
     private void Awake()
     {
         _slider = GetComponent<Slider>();
     }
 
-    public void Init(int maxHealth)
+    public override void Init(int health, int maxHealth)
     {
-        _slider.maxValue = maxHealth;
+        Display(health, maxHealth);
     }
 
-    public void Display(int health, int maxHealth)
+    public override void Display(int health, int maxHealth)
     {
+        _slider.maxValue = maxHealth;
         _slider.value = health;
     }
 }
