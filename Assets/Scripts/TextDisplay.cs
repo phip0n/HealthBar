@@ -10,6 +10,7 @@ public class TextDisplay : HealthDisplay
     {
         _textMeshPro = GetComponent<TextMeshProUGUI>();
     }
+
     public override void Init(int health, int maxHealth)
     {
         Display(health, maxHealth);
