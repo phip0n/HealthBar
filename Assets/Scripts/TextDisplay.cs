@@ -11,13 +11,13 @@ public class TextDisplay : HealthDisplay
         _textMeshPro = GetComponent<TextMeshProUGUI>();
     }
 
-    public override void Init(int health, int maxHealth)
+    private void Start()
     {
-        Display(health, maxHealth);
+        Display();
     }
 
-    public override void Display(int health, int maxHealth)
+    protected override void Display()
     {
-        _textMeshPro.text = $"{health} / {maxHealth}";
+        _textMeshPro.text = $"{_health.HealthPoints} / {_health.MaxHealth}";
     }
 }

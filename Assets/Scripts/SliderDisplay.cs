@@ -11,14 +11,18 @@ public class SliderDisplay : HealthDisplay
         _slider = GetComponent<Slider>();
     }
 
-    public override void Init(int health, int maxHealth)
+    private void Start()
     {
-        Display(health, maxHealth);
+        Init();
     }
 
-    public override void Display(int health, int maxHealth)
+    protected virtual void Init()
     {
-        _slider.maxValue = maxHealth;
-        _slider.value = health;
+        Display();
+    }
+
+    protected override void Display()
+    {
+        _slider.value = (float)_health.HealthPoints / _health.MaxHealth;
     }
 }

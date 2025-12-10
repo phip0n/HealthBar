@@ -1,11 +1,11 @@
 using UnityEngine;
 
-public class HealButton : MonoBehaviour
+public class HealButton : ButtonScript
 {
     [SerializeField] private Health _health;
     [SerializeField] private int _heal;
 
-    public void Heal()
+    protected override void HandleClick()
     {
         _health.TakeHeal(_heal);
     }

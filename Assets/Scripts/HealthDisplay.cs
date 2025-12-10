@@ -2,7 +2,17 @@ using UnityEngine;
 
 public abstract class HealthDisplay : MonoBehaviour
 {
-    abstract public void Init(int health, int maxHealth);
+    [SerializeField] protected Health _health;
 
-    abstract public void Display(int health, int maxHealth);
+    private void OnEnable()
+    {
+        _health.HealthChanged += Display;
+    }
+
+    private void OnDisable()
+    {
+        _health.HealthChanged -= Display;
+    }
+
+    abstract protected void Display();
 }

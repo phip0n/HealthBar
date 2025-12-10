@@ -1,28 +1,42 @@
+using System.Collections;
 using UnityEngine;
 
 public class SmoothSliderDisplay : SliderDisplay
 {
     [SerializeField] private float _changeSpeed = 1;
+
     private float _value;
     private float _displayedValue;
+    private WaitForEndOfFrame _waitForEndOfFrame;
+    private bool _isChanging = false;
 
-    private void Update()
+    protected override void Init()
     {
-        _displayedValue = Mathf.MoveTowards(_displayedValue, _value, _changeSpeed * Time.deltaTime);
+        _value = _health.HealthPoints / _health.MaxHealth;
+        _displayedValue = _value;
         _slider.value = _displayedValue;
     }
 
-    public override void Init(int health, int maxHealth)
+    protected override void Display()
     {
-        _slider.maxValue = maxHealth;
-        _value = health;
-        _displayedValue = health;
-        _slider.value = _displayedValue;
+        _value = (float)_health.HealthPoints / _health.MaxHealth;
+
+        if (_isChanging == false)
+        {
+            _isChanging = true;
+            StartCoroutine(StartChanging());
+        }
     }
 
-    public override void Display(int health, int maxHealth)
+    private IEnumerator StartChanging()
     {
-        _slider.maxValue = maxHealth;
-        _value = health;
+        while (_value != _displayedValue)
+        {
+            _displayedValue = Mathf.MoveTowards(_displayedValue, _value, Time.deltaTime * _changeSpeed);
+            _slider.value = _displayedValue;
+            yield return _waitForEndOfFrame;
+        }
+
+        _isChanging = false;
     }
 }

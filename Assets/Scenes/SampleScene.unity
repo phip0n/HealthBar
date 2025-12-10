@@ -269,6 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c072d3cc67775641b06e34aec30b96e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextDisplay
+  _health: {fileID: 1835863922}
 --- !u!1 &50991215
 GameObject:
   m_ObjectHideFlags: 0
@@ -714,6 +715,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 563eb72a2ae473d498afac802f567875, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SmoothSliderDisplay
+  _health: {fileID: 1835863922}
   _changeSpeed: 6
 --- !u!114 &731505086
 MonoBehaviour:
@@ -1136,6 +1138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2447f480968998144b7a406e95a80fc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SliderDisplay
+  _health: {fileID: 1835863922}
 --- !u!114 &1330641610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1374,11 +1377,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57bff6a790c920f419c5cb6ade6ee1fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  _displays:
-  - {fileID: 1330641609}
-  - {fileID: 731505085}
-  - {fileID: 47409493}
-  _maxHealth: 3
+  _maxHealth: 5
 --- !u!4 &1835863923
 Transform:
   m_ObjectHideFlags: 0
