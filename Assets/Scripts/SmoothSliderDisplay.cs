@@ -7,7 +7,6 @@ public class SmoothSliderDisplay : SliderDisplay
 
     private float _value;
     private float _displayedValue;
-    private WaitForEndOfFrame _waitForEndOfFrame;
     private bool _isChanging = false;
 
     protected override void Init()
@@ -30,6 +29,8 @@ public class SmoothSliderDisplay : SliderDisplay
 
     private IEnumerator StartChanging()
     {
+        WaitForEndOfFrame _waitForEndOfFrame = new WaitForEndOfFrame();
+
         while (_value != _displayedValue)
         {
             _displayedValue = Mathf.MoveTowards(_displayedValue, _value, Time.deltaTime * _changeSpeed);
